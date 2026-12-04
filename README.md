@@ -16,7 +16,7 @@ npm run build    # static site in dist/
 npm run lint
 ```
 
-Deploy `dist/` as a static site (GitHub Pages, or any static host). The plan
+Deploy `dist/` as a static site on any static host. The plan
 is saved in this browser and in the share link, so a refresh or a shared URL
 restores it. (There is no service worker yet, so the app itself needs a
 connection to load; the "works offline" line was removed until one ships.)
