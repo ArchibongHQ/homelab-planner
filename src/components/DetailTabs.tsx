@@ -129,7 +129,7 @@ export function HardwareTab({
                   <HelpButton helpId={`infra:${app.id}`} itemName={app.name} />
                 </span>
                 {app.optional && (
-                  <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-medium text-sky-800 dark:bg-sky-900 dark:text-sky-200">
+                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                     Optional
                   </span>
                 )}
