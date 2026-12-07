@@ -404,7 +404,7 @@ export default function App() {
                     onChange={(e) => update({ domain: e.target.value })}
                     className="mt-1 w-full rounded border border-slate-300 px-2 py-1.5 dark:border-slate-600 dark:bg-slate-800"
                   />
-                  <span className="text-xs text-slate-500">Hostnames become app.{state.domain || '…'}</span>
+                  <span className="text-xs text-slate-500 dark:text-slate-400">Hostnames become app.{state.domain || '…'}</span>
                 </label>
                 <label className="text-sm">
                   Budget (₦)
@@ -464,7 +464,7 @@ export default function App() {
                     onChange={(e) => update({ mediaTi: Number(e.target.value) })}
                     className="mt-1 w-full"
                   />
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-slate-500 dark:text-slate-400">
                     {state.mediaTi} Ti — the reference runs 20 Ti on a NAS
                   </span>
                 </label>
@@ -491,7 +491,7 @@ export default function App() {
                     onChange={(e) => update({ retentionDays: Math.max(7, Number(e.target.value) || 90) })}
                     className="mt-1 w-full rounded border border-slate-300 px-2 py-1.5 dark:border-slate-600 dark:bg-slate-800"
                   />
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-slate-500 dark:text-slate-400">
                     The raw solar bucket grows without bound unless you set this.
                   </span>
                 </label>
@@ -505,10 +505,10 @@ export default function App() {
                   <span>
                     Monitoring (Prometheus + Loki + log collector)
                     <HelpButton helpId="feature:monitoring" itemName="Monitoring" />
-                    <span className="block text-xs text-slate-500">
+                    <span className="block text-xs text-slate-500 dark:text-slate-400">
                       Heavy: Prometheus alone asks for 2 Gi RAM. Drop it on a 1-node or Pi-only lab.
                     </span>
-                    <span className="block text-xs text-slate-500">
+                    <span className="block text-xs text-slate-500 dark:text-slate-400">
                       {infraApps.find((a) => a.id === 'kube-prometheus-stack')?.optionalNote}
                     </span>
                   </span>
