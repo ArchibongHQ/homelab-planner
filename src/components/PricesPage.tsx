@@ -48,7 +48,7 @@ export default function PricesPage({ checked, customNodes = [], items, note }: P
                         href={item.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-cyan-700 underline dark:text-cyan-300"
+                        className="text-accent-ink underline dark:text-accent"
                       >
                         {item.item}
                       </a>

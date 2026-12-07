@@ -127,7 +127,7 @@ export default function VerdictCard({
           aria-label="Hardware cost against budget"
         >
           <div
-            className={`h-full ${overBudget ? 'bg-red-600' : 'bg-cyan-700'}`}
+            className={`h-full ${overBudget ? 'bg-red-600' : 'bg-accent'}`}
             style={{ width: `${costPct}%` }}
           />
         </div>
@@ -159,7 +159,7 @@ export default function VerdictCard({
                 <button
                   type="button"
                   onClick={() => onApplyTier(smallestFit.id)}
-                  className="font-medium text-cyan-700 underline dark:text-cyan-300"
+                  className="font-medium text-accent-ink underline dark:text-accent"
                 >
                   switch to {smallestFit.name}
                 </button>

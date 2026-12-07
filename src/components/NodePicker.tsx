@@ -287,8 +287,8 @@ export default function NodePicker({
               aria-pressed={state.tierId === tier.id}
               className={`rounded-full border px-3 py-1.5 text-sm font-medium ${
                 state.tierId === tier.id
-                  ? 'border-cyan-700 bg-cyan-700 text-white'
-                  : 'border-slate-300 text-slate-700 hover:border-cyan-700 dark:border-slate-600 dark:text-slate-200'
+                  ? 'border-accent bg-accent text-on-accent'
+                  : 'border-slate-300 text-slate-700 hover:border-accent-ink dark:border-slate-600 dark:text-slate-200'
               }`}
             >
               {tier.name}
@@ -303,8 +303,8 @@ export default function NodePicker({
             aria-pressed={state.tierId === 'custom'}
             className={`rounded-full border px-3 py-1.5 text-sm font-medium ${
               state.tierId === 'custom'
-                ? 'border-cyan-700 bg-cyan-700 text-white'
-                : 'border-slate-300 text-slate-700 hover:border-cyan-700 dark:border-slate-600 dark:text-slate-200'
+                ? 'border-accent bg-accent text-on-accent'
+                : 'border-slate-300 text-slate-700 hover:border-accent-ink dark:border-slate-600 dark:text-slate-200'
             }`}
           >
             Custom
@@ -442,7 +442,7 @@ export default function NodePicker({
                     <div>
                       <p className="flex items-center gap-1.5 font-medium text-slate-900 dark:text-white">
                         {node.name}
-                        <span className="rounded-full bg-cyan-100 px-2 py-0.5 text-xs font-medium text-cyan-800 dark:bg-cyan-900 dark:text-cyan-200">
+                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-900 dark:text-amber-200">
                           Your server
                         </span>
                         <HelpButton helpId="feature:custom-server" itemName={node.name} />
@@ -562,7 +562,7 @@ export default function NodePicker({
           <button
             type="button"
             onClick={openAddForm}
-            className="mt-3 rounded bg-cyan-700 px-3 py-1.5 text-sm font-medium text-white"
+            className="mt-3 rounded bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"
           >
             Add your own server
           </button>
@@ -751,7 +751,7 @@ export default function NodePicker({
               <button
                 type="button"
                 onClick={saveForm}
-                className="rounded bg-cyan-700 px-3 py-1.5 text-sm font-medium text-white"
+                className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"
               >
                 {editingId ? 'Save changes' : 'Add server'}
               </button>

@@ -46,7 +46,7 @@ export default function AppPicker({ apps, onToggle, selected }: AppPickerProps) 
                     <label
                       className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 ${
                         checked
-                          ? 'border-cyan-700 bg-cyan-50 dark:border-cyan-500 dark:bg-cyan-950'
+                          ? 'border-accent bg-amber-50 dark:border-accent dark:bg-amber-950'
                           : 'border-slate-200 dark:border-slate-700'
                       }`}
                     >
@@ -54,7 +54,7 @@ export default function AppPicker({ apps, onToggle, selected }: AppPickerProps) 
                         type="checkbox"
                         checked={checked}
                         onChange={() => onToggle(app.id)}
-                        className="mt-1 h-4 w-4 accent-cyan-700"
+                        className="mt-1 h-4 w-4 accent-accent-ink dark:accent-accent"
                       />
                       <span className="flex-1">
                         <span className="flex flex-wrap items-center gap-2">

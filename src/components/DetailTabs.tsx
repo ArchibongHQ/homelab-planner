@@ -229,7 +229,7 @@ export function PowerTab({
                 aria-pressed={state.customPriceNgn === null && state.bandId === band.id}
                 className={`rounded-full border px-3 py-1.5 text-sm ${
                   state.customPriceNgn === null && state.bandId === band.id
-                    ? 'border-cyan-700 bg-cyan-700 text-white'
+                    ? 'border-accent bg-accent text-on-accent'
                     : 'border-slate-300 dark:border-slate-600'
                 }`}
               >
@@ -346,7 +346,7 @@ export function PowerTab({
         <button
           type="button"
           onClick={() => void copyLoad()}
-          className="mt-3 rounded bg-cyan-700 px-3 py-1.5 text-sm font-medium text-white"
+          className="mt-3 rounded bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"
         >
           {copied ? 'Copied' : 'Copy the 24/7 load'}
         </button>
@@ -555,7 +555,7 @@ export function PreflightTab() {
                 type="checkbox"
                 checked={done.has(item.title)}
                 onChange={() => toggle(item.title)}
-                className="mt-1 h-4 w-4 accent-cyan-700"
+                className="mt-1 h-4 w-4 accent-accent-ink dark:accent-accent"
               />
               <span>
                 <span className="block font-medium text-slate-900 dark:text-white">{item.title}</span>

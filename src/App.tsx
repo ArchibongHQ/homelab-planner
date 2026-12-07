@@ -326,21 +326,21 @@ export default function App() {
             <button
               type="button"
               onClick={downloadZip}
-              className="rounded bg-cyan-700 px-3 py-1.5 text-sm font-medium text-white"
+              className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"
             >
               GitOps ZIP
             </button>
             <button
               type="button"
               onClick={printReport}
-              className="rounded bg-cyan-700 px-3 py-1.5 text-sm font-medium text-white"
+              className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"
             >
               PDF report
             </button>
           </div>
         </div>
         {status && (
-          <p className="mx-auto max-w-6xl px-4 pb-3 text-sm text-cyan-800 dark:text-cyan-300" role="status">
+          <p className="mx-auto max-w-6xl px-4 pb-3 text-sm text-accent-ink dark:text-accent" role="status">
             {status}
           </p>
         )}
@@ -500,7 +500,7 @@ export default function App() {
                     type="checkbox"
                     checked={state.monitoringOn}
                     onChange={(e) => toggleMonitoring(e.target.checked)}
-                    className="mt-1 h-4 w-4 accent-cyan-700"
+                    className="mt-1 h-4 w-4 accent-accent-ink dark:accent-accent"
                   />
                   <span>
                     Monitoring (Prometheus + Loki + log collector)
