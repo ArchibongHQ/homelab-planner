@@ -261,24 +261,34 @@ export function PowerTab({
         <dl className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
           <div>
             <dt className="text-slate-500 dark:text-slate-400">Average draw</dt>
-            <dd className="font-semibold text-slate-900 dark:text-white">{avgWatts.toFixed(0)} W</dd>
+            <dd className="font-semibold text-slate-900 dark:text-white">
+              <span key={avgWatts} className="flash">
+                {avgWatts.toFixed(0)} W
+              </span>
+            </dd>
           </div>
           <div>
             <dt className="text-slate-500 dark:text-slate-400">Energy / month</dt>
             <dd className="font-semibold text-slate-900 dark:text-white">
-              {monthly.kwhPerMonth.toFixed(1)} kWh
+              <span key={monthly.kwhPerMonth} className="flash">
+                {monthly.kwhPerMonth.toFixed(1)} kWh
+              </span>
             </dd>
           </div>
           <div>
             <dt className="text-slate-500 dark:text-slate-400">Cost / month</dt>
             <dd className="font-semibold text-slate-900 dark:text-white">
-              {formatNgn(monthly.costPreVatNgn)} pre-VAT
+              <span key={monthly.costPreVatNgn} className="flash">
+                {formatNgn(monthly.costPreVatNgn)} pre-VAT
+              </span>
             </dd>
           </div>
           <div>
             <dt className="text-slate-500 dark:text-slate-400">With 7.5% VAT</dt>
             <dd className="font-semibold text-slate-900 dark:text-white">
-              {formatNgn(monthly.costInclVatNgn)}
+              <span key={monthly.costInclVatNgn} className="flash">
+                {formatNgn(monthly.costInclVatNgn)}
+              </span>
             </dd>
           </div>
         </dl>
