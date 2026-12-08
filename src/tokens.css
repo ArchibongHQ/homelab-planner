@@ -1,9 +1,11 @@
 /* Shared planner tokens — Solar / EV / Homelab. One system.
  *
  * Owner: Solar rebuild (token-system owner for all three planners).
- * Decisions: see TOKENS-SPEC.md in the rebuild staging dir
- * (~/workspace/scratch/design-rebuild-2026-12-07/solar-rebuild-r2/).
- * The short version:
+ * Token system v1 — adopted from Solar's tokens.css, 7 Dec 2026.
+ * The decisions live in this header (the short version below); there
+ * is no separate spec file in this repo. A change to a shared rule
+ * must be ported to the other planners by hand — nothing detects
+ * drift yet (follow-up: a drift check).
  * - Shared accent is the house amber #FFB800 everywhere. Homelab's
  *   cyan #0E7490 is retired.
  * - h1 is 24px / 600 / tracking-tight on all three tools.
@@ -31,15 +33,14 @@
  * (slate-900 #0F172A vs stone-900 #111827) and renaming ~150 slate
  * classes across the app would be churn with no visible change. The
  * shared rules that matter — accent, type scale, tab pattern, tap
- * targets, motion, badge safe-area — are identical.
+ * targets, motion, badge safe-area — are identical. The --font-sans /
+ * --font-mono vars are not repeated here: this app's src/index.css
+ * already defines them.
  */
 
 @import "tailwindcss";
 
 @theme {
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-
   /* Accent — amber #FFB800 (house accent, from the World: noon sun).
      Fills take dark text (#1A1400); thin lines and small text on light
      take the darkened #8A6100; on dark, #FFB800 text is used directly. */
