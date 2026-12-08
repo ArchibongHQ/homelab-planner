@@ -84,27 +84,38 @@ export default function VerdictCard({
 
       <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-4">
         <div>
-          <dt className="text-slate-500 dark:text-slate-400">Nodes</dt>
+          <dt className="text-slate-600 dark:text-slate-400">Nodes</dt>
           <dd className="font-semibold text-slate-900 dark:text-white">
-            {nodeTotals.count} · {nodeTotals.vcpu} vCPU · {nodeTotals.ramGi} Gi RAM
+            <span key={`${nodeTotals.count}-${nodeTotals.vcpu}-${nodeTotals.ramGi}`} className="flash">
+              {nodeTotals.count} · {nodeTotals.vcpu} vCPU · {nodeTotals.ramGi} Gi RAM
+            </span>
           </dd>
         </div>
         <div>
-          <dt className="text-slate-500 dark:text-slate-400">Apps</dt>
+          <dt className="text-slate-600 dark:text-slate-400">Apps</dt>
           <dd className="font-semibold text-slate-900 dark:text-white">
-            {appTotals.appCount} · {formatCores(appTotals.cpuReqM)} · {formatMiB(appTotals.memReqMi)}
+            <span
+              key={`${appTotals.appCount}-${appTotals.cpuReqM}-${appTotals.memReqMi}`}
+              className="flash"
+            >
+              {appTotals.appCount} · {formatCores(appTotals.cpuReqM)} · {formatMiB(appTotals.memReqMi)}
+            </span>
           </dd>
         </div>
         <div>
-          <dt className="text-slate-500 dark:text-slate-400">Storage needed</dt>
+          <dt className="text-slate-600 dark:text-slate-400">Storage needed</dt>
           <dd className="font-semibold text-slate-900 dark:text-white">
-            {neededGi} Gi + {formatGiB(state.mediaTi * 1024)} media
+            <span key={`${neededGi}-${state.mediaTi}`} className="flash">
+              {neededGi} Gi + {formatGiB(state.mediaTi * 1024)} media
+            </span>
           </dd>
         </div>
         <div>
-          <dt className="text-slate-500 dark:text-slate-400">Power / month</dt>
+          <dt className="text-slate-600 dark:text-slate-400">Power / month</dt>
           <dd className="font-semibold text-slate-900 dark:text-white">
-            ~{computed.avgWatts.toFixed(0)} W avg · {formatNgn(computed.monthly.costInclVatNgn)}
+            <span key={`${computed.avgWatts.toFixed(0)}-${formatNgn(computed.monthly.costInclVatNgn)}`} className="flash">
+              ~{computed.avgWatts.toFixed(0)} W avg · {formatNgn(computed.monthly.costInclVatNgn)}
+            </span>
           </dd>
         </div>
       </dl>
@@ -127,7 +138,7 @@ export default function VerdictCard({
           aria-label="Hardware cost against budget"
         >
           <div
-            className={`h-full ${overBudget ? 'bg-red-600' : 'bg-cyan-700'}`}
+            className={`h-full ${overBudget ? 'bg-red-600' : 'bg-accent'}`}
             style={{ width: `${costPct}%` }}
           />
         </div>
@@ -159,7 +170,7 @@ export default function VerdictCard({
                 <button
                   type="button"
                   onClick={() => onApplyTier(smallestFit.id)}
-                  className="font-medium text-cyan-700 underline dark:text-cyan-300"
+                  className="inline-flex min-h-11 items-center font-medium text-accent-ink underline dark:text-accent"
                 >
                   switch to {smallestFit.name}
                 </button>
@@ -180,17 +191,17 @@ export default function VerdictCard({
           <p className="font-medium text-slate-700 dark:text-slate-300">
             Biggest memory users — removing one frees room:
           </p>
-          <ul className="mt-1 space-y-1">
+          <ul className="mt-1 space-y-3">
             {biggestApps.map(({ app, mem }) => (
-              <li key={app.id} className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+              <li key={app.id} className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-3 text-slate-600 dark:text-slate-400">
                   {app.name} · {formatMiB(mem)}
                   <HelpButton helpId={`app:${app.id}`} itemName={app.name} />
                 </span>
                 <button
                   type="button"
                   onClick={() => onRemoveApp(app.id)}
-                  className="rounded border border-slate-300 px-2 py-0.5 text-xs dark:border-slate-600"
+                  className="min-h-11 rounded border border-slate-300 px-3 py-0.5 text-xs dark:border-slate-600"
                 >
                   Remove
                 </button>

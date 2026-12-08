@@ -74,7 +74,7 @@ export function HardwareTab({
                 return (
                   <tr key={entry.nodeId} className="border-b border-slate-100 dark:border-slate-800">
                     <td className="py-2 pr-2 font-medium text-slate-900 dark:text-white">
-                      <span className="inline-flex items-center gap-1.5">
+                      <span className="inline-flex items-center gap-3">
                         {node.name}
                         {node.id.startsWith('custom:') && ' (your server)'}
                         <HelpButton helpId={helpId} itemName={node.name} />
@@ -129,7 +129,7 @@ export function HardwareTab({
                   <HelpButton helpId={`infra:${app.id}`} itemName={app.name} />
                 </span>
                 {app.optional && (
-                  <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-medium text-sky-800 dark:bg-sky-900 dark:text-sky-200">
+                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                     Optional
                   </span>
                 )}
@@ -217,9 +217,9 @@ export function PowerTab({
     <div className="space-y-4">
       <section className={card} aria-label="Electricity">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Power &amp; money</h2>
-        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Tariff band">
+        <div className="mt-3 flex flex-wrap gap-3" role="group" aria-label="Tariff band">
           {tariffs.map((band) => (
-            <span key={band.id} className="inline-flex items-center gap-1">
+            <span key={band.id} className="inline-flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => {
@@ -227,9 +227,9 @@ export function PowerTab({
                   onCustomPrice(null)
                 }}
                 aria-pressed={state.customPriceNgn === null && state.bandId === band.id}
-                className={`rounded-full border px-3 py-1.5 text-sm ${
+                className={`min-h-11 rounded-full border px-3 py-1.5 text-sm ${
                   state.customPriceNgn === null && state.bandId === band.id
-                    ? 'border-cyan-700 bg-cyan-700 text-white'
+                    ? 'border-accent bg-accent text-on-accent'
                     : 'border-slate-300 dark:border-slate-600'
                 }`}
               >
@@ -261,24 +261,34 @@ export function PowerTab({
         <dl className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
           <div>
             <dt className="text-slate-500 dark:text-slate-400">Average draw</dt>
-            <dd className="font-semibold text-slate-900 dark:text-white">{avgWatts.toFixed(0)} W</dd>
+            <dd className="font-semibold text-slate-900 dark:text-white">
+              <span key={avgWatts.toFixed(0)} className="flash">
+                {avgWatts.toFixed(0)} W
+              </span>
+            </dd>
           </div>
           <div>
             <dt className="text-slate-500 dark:text-slate-400">Energy / month</dt>
             <dd className="font-semibold text-slate-900 dark:text-white">
-              {monthly.kwhPerMonth.toFixed(1)} kWh
+              <span key={monthly.kwhPerMonth.toFixed(1)} className="flash">
+                {monthly.kwhPerMonth.toFixed(1)} kWh
+              </span>
             </dd>
           </div>
           <div>
             <dt className="text-slate-500 dark:text-slate-400">Cost / month</dt>
             <dd className="font-semibold text-slate-900 dark:text-white">
-              {formatNgn(monthly.costPreVatNgn)} pre-VAT
+              <span key={formatNgn(monthly.costPreVatNgn)} className="flash">
+                {formatNgn(monthly.costPreVatNgn)} pre-VAT
+              </span>
             </dd>
           </div>
           <div>
             <dt className="text-slate-500 dark:text-slate-400">With 7.5% VAT</dt>
             <dd className="font-semibold text-slate-900 dark:text-white">
-              {formatNgn(monthly.costInclVatNgn)}
+              <span key={formatNgn(monthly.costInclVatNgn)} className="flash">
+                {formatNgn(monthly.costInclVatNgn)}
+              </span>
             </dd>
           </div>
         </dl>
@@ -297,7 +307,7 @@ export function PowerTab({
 
       <section className={card} aria-label="UPS">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-white">UPS runtime</h2>
-        <label className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+        <label className="mt-2 flex flex-wrap items-center gap-3 text-sm">
           UPS
           <select
             value={state.upsId}
@@ -346,7 +356,7 @@ export function PowerTab({
         <button
           type="button"
           onClick={() => void copyLoad()}
-          className="mt-3 rounded bg-cyan-700 px-3 py-1.5 text-sm font-medium text-white"
+          className="mt-3 inline-flex min-h-11 items-center rounded bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"
         >
           {copied ? 'Copied' : 'Copy the 24/7 load'}
         </button>
@@ -555,7 +565,7 @@ export function PreflightTab() {
                 type="checkbox"
                 checked={done.has(item.title)}
                 onChange={() => toggle(item.title)}
-                className="mt-1 h-4 w-4 accent-cyan-700"
+                className="mt-1 h-4 w-4 accent-accent-ink dark:accent-accent"
               />
               <span>
                 <span className="block font-medium text-slate-900 dark:text-white">{item.title}</span>

@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "./tokens.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -18,7 +18,10 @@ body {
 
 /* Slim, theme-aware range inputs */
 input[type="range"] {
-  accent-color: #0e7490;
+  accent-color: var(--color-accent-ink);
+}
+.dark input[type="range"] {
+  accent-color: var(--color-accent);
 }
 
 @media print {

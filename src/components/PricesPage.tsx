@@ -1,5 +1,5 @@
 import type { CustomNode } from '../engine/sizing.ts'
-import { formatNgn } from '../lib/format.ts'
+import { formatIsoDate, formatNgn } from '../lib/format.ts'
 import HelpButton from './HelpButton.tsx'
 
 interface PriceItem {
@@ -13,20 +13,31 @@ interface PriceItem {
 
 interface PricesPageProps {
   checked: string
+  /** Whole days since `checked`, when known — shown so a stale snapshot never reads as current. */
+  checkedAgeDays?: number | null
   customNodes?: CustomNode[]
   items: PriceItem[]
   note: string
 }
 
-export default function PricesPage({ checked, customNodes = [], items, note }: PricesPageProps) {
+export default function PricesPage({
+  checked,
+  checkedAgeDays = null,
+  customNodes = [],
+  items,
+  note,
+}: PricesPageProps) {
   return (
     <>
     <section aria-label="Prices" className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
       <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Prices</h2>
       <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-        Nigerian street prices, checked {checked}. “Price” is the representative figure the
-        planner sizes from; the range is what you will actually see. Tap a row to check the
-        current price before you buy.
+        Nigerian street prices, checked {formatIsoDate(checked)}
+        {checkedAgeDays === null
+          ? ''
+          : ` · ${checkedAgeDays} day${checkedAgeDays === 1 ? '' : 's'} ago`}
+        . “Price” is the representative figure the planner sizes from; the range is what you
+        will actually see. Tap a row to check the current price before you buy.
       </p>
       <div className="mt-3 overflow-x-auto">
         <table className="w-full border-collapse text-sm">
@@ -42,13 +53,13 @@ export default function PricesPage({ checked, customNodes = [], items, note }: P
             {items.map((item) => (
               <tr key={item.item} className="border-b border-slate-100 dark:border-slate-800">
                 <td className="py-2 pr-2 font-medium text-slate-900 dark:text-white">
-                  <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex items-center gap-3">
                     {item.url ? (
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-cyan-700 underline dark:text-cyan-300"
+                        className="inline-flex min-h-11 items-center text-accent-ink underline dark:text-accent"
                       >
                         {item.item}
                       </a>

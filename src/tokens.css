@@ -1,0 +1,152 @@
+/* Shared planner tokens — Solar / EV / Homelab. One system.
+ *
+ * Owner: Solar rebuild (token-system owner for all three planners).
+ * Token system v1 — adopted from Solar's tokens.css, 7 Dec 2026.
+ * The decisions live in this header (the short version below); there
+ * is no separate spec file in this repo. A change to a shared rule
+ * must be ported to the other planners by hand — nothing detects
+ * drift yet (follow-up: a drift check).
+ * - Shared accent is the house amber #FFB800 everywhere. Homelab's
+ *   cyan #0E7490 is retired.
+ * - h1 is 24px / 600 / tracking-tight on all three tools.
+ * - ONE tab pattern: a single scrollable tab row (.planner-tabs),
+ *   with a right-edge fade as the scroll affordance.
+ * - Type: 12px labels, 14px body, 18px section heads, 24px h1 /
+ *   verdict names. No other body sizes.
+ * - Motion (Operate allowlist only): 150ms value-change flash,
+ *   instant state changes ≤150ms, loading skeleton. No scroll-linked
+ *   motion of any kind. No Smooth-Scroll Operator in these tools.
+ * - Reduced motion (Design Taste v2.0.0 §7, canonical snippet):
+ *   movement stops — every animation/transition duration collapses
+ *   to 0.01ms; nothing stays hidden. The old global kill
+ *   (`* { transition: none !important; animation: none !important; }`)
+ *   is banned by the skill and must never come back.
+ * - Netlify badge safe-area: the badge is a fixed 194×64 iframe,
+ *   bottom-right (measured 7 Dec 2026). The clean fix is the Netlify
+ *   dashboard toggle (Peter's step); until then the footer reserves
+ *   80px so the badge never covers content (.planner-footer).
+ *
+ * Homelab adoption note: this file is copied from Solar's
+ * src/tokens.css with the values kept. One deliberate difference:
+ * Homelab keeps its slate neutral ramp (slate-*, as built) instead of
+ * Solar's stone ramp — the two ramps are visually equivalent
+ * (slate-900 #0F172A vs stone-900 #111827) and renaming ~150 slate
+ * classes across the app would be churn with no visible change. The
+ * shared rules that matter — accent, type scale, tab pattern, tap
+ * targets, motion, badge safe-area — are identical. The --font-sans /
+ * --font-mono vars are not repeated here: this app's src/index.css
+ * already defines them.
+ */
+
+@import "tailwindcss";
+
+@theme {
+  /* Accent — amber #FFB800 (house accent, from the World: noon sun).
+     Fills take dark text (#1A1400); thin lines and small text on light
+     take the darkened #8A6100; on dark, #FFB800 text is used directly. */
+  --color-accent: #ffb800;
+  --color-accent-hover: #e5a800;
+  --color-on-accent: #1a1400;
+  --color-accent-ink: #8a6100;
+}
+
+/* ONE tab pattern for all three planners: a single scrollable row.
+   No wrapping, no group-label stack. The right-edge fade is the scroll
+   affordance — never hide the scrollbar without it (a scrollable strip
+   with no affordance reads as clipped content). Tabs are 44px tall; the
+   active tab is an amber fill with dark text; inactive tabs are neutral
+   text with a hover background. Same height active or not — choosing a
+   tab never moves the row. The fade blends into the page background
+   (slate-100 light / slate-950 dark), which is what the tab row sits on
+   in this tool. */
+.planner-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+  overflow-x: auto;
+  /* Scroll padding: when a tab is focused or scrolled into view, keep
+     16px clear at the cut edge so the active tab never sits half-cut. */
+  scroll-padding: 0 1rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.planner-tabs::-webkit-scrollbar {
+  display: none;
+}
+.planner-tabs button {
+  flex: none;
+  white-space: nowrap;
+  min-height: 44px;
+}
+.planner-tabs-fade {
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, #f1f5f9);
+}
+.dark .planner-tabs-fade {
+  background: linear-gradient(to right, transparent, #020617);
+}
+
+/* Tap targets (shared): every text input, select and textarea is at
+   least 44px tall at every width — the 7 Dec 2026 pass-2 probe found
+   84/84 targets under 44px at 390px, mostly 32px buttons and 35px
+   selects/inputs. Checkboxes and radios are excluded: their labels
+   carry the tap area (the label wraps the box). Buttons keep their own
+   min-h-11 utilities. */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  min-height: 44px;
+}
+
+/* State changes (shared, Operate allowlist): colour transitions only,
+   named properties, 150ms — never `transition: all`, never ease-in.
+   The value-change flash below is the only animation in this tool. */
+button,
+a {
+  transition-property: background-color, border-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+/* Value-change flash, 150ms — verdict KPIs and Power & money figures.
+   Opacity only; the figure briefly dims and returns when its value
+   changes. Applied with a `key={value}` so the animation replays on
+   change, never on a loop. */
+@keyframes value-flash {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.flash {
+  animation: value-flash 150ms ease-out;
+}
+
+/* Netlify badge safe-area (code fallback; the dashboard toggle is the
+   clean fix and remains Peter's step). The badge is a fixed 194×64
+   iframe, bottom-right — 64px + 16px breathing room = 80px, on the
+   4px spacing grid. */
+.planner-footer {
+  padding-bottom: 80px;
+}
+
+/* Reduced motion (Design Taste v2.0.0 §7, canonical snippet): every
+   duration collapses to 0.01ms so movement stops; nothing stays hidden.
+   No transition-property allowlist here — the gate treats any non-none
+   transition-property or any duration above 1ms in this block as
+   movement kept. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
