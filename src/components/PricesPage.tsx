@@ -42,13 +42,13 @@ export default function PricesPage({ checked, customNodes = [], items, note }: P
             {items.map((item) => (
               <tr key={item.item} className="border-b border-slate-100 dark:border-slate-800">
                 <td className="py-2 pr-2 font-medium text-slate-900 dark:text-white">
-                  <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex items-center gap-3">
                     {item.url ? (
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-accent-ink underline dark:text-accent"
+                        className="inline-flex min-h-11 items-center text-accent-ink underline dark:text-accent"
                       >
                         {item.item}
                       </a>

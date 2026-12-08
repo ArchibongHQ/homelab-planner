@@ -298,6 +298,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <a
+        href="#planner-main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900"
+      >
+        Skip to main content
+      </a>
       <header className="no-print border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4">
           <div>
@@ -307,33 +313,33 @@ export default function App() {
               plus a GitOps repo to build it from.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => update({ darkMode: !state.darkMode })}
               aria-label={state.darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="rounded border border-slate-300 px-3 py-1.5 text-sm dark:border-slate-600"
+              className="inline-flex min-h-11 items-center rounded border border-slate-300 px-3 py-1.5 text-sm dark:border-slate-600"
             >
               {state.darkMode ? 'Light' : 'Dark'}
             </button>
             <button
               type="button"
               onClick={() => void copyLink()}
-              className="rounded bg-slate-800 px-3 py-1.5 text-sm font-medium text-white dark:bg-slate-200 dark:text-slate-900"
+              className="inline-flex min-h-11 items-center rounded bg-slate-800 px-3 py-1.5 text-sm font-medium text-white dark:bg-slate-200 dark:text-slate-900"
             >
               Copy share link
             </button>
             <button
               type="button"
               onClick={downloadZip}
-              className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"
+              className="inline-flex min-h-11 items-center rounded bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"
             >
               GitOps ZIP
             </button>
             <button
               type="button"
               onClick={printReport}
-              className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"
+              className="inline-flex min-h-11 items-center rounded bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"
             >
               PDF report
             </button>
@@ -346,7 +352,7 @@ export default function App() {
         )}
       </header>
 
-      <main className="mx-auto max-w-6xl space-y-4 px-4 py-4">
+      <main id="planner-main" tabIndex={-1} className="mx-auto max-w-6xl space-y-4 px-4 py-4">
         <VerdictCard
           apps={appSpecs}
           catalogue={catalogue}
@@ -357,7 +363,7 @@ export default function App() {
           tiers={tiers}
         />
 
-        <nav className="no-print flex gap-1 overflow-x-auto pb-1" aria-label="Sections">
+        <nav className="planner-tabs no-print pb-1" aria-label="Sections">
           {TABS.map((t) => (
             <button
               key={t.id}

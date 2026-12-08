@@ -67,7 +67,7 @@ export default function AppPicker({ apps, onToggle, selected }: AppPickerProps) 
                         className="mt-1 h-4 w-4 accent-accent-ink dark:accent-accent"
                       />
                       <span className="flex-1">
-                        <span className="flex flex-wrap items-center gap-2">
+                        <span className="flex flex-wrap items-center gap-3">
                           <span className="inline-flex items-center gap-1.5 font-medium text-slate-900 dark:text-white">
                             {app.name}
                             <HelpButton helpId={`app:${app.id}`} itemName={app.name} />

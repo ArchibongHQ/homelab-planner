@@ -124,7 +124,7 @@ function CustomField({
 }) {
   return (
     <label className="text-sm">
-      <span className="inline-flex items-center gap-1">
+      <span className="inline-flex items-center gap-3">
         {label}
         <HelpButton helpId={helpId} itemName={itemName} />
       </span>
@@ -278,14 +278,14 @@ export default function NodePicker({
         Pick a starter tier, then adjust. A node is one machine (or one Proxmox VM) in the cluster.
       </p>
 
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Starter tier">
+      <div className="mt-3 flex flex-wrap gap-3" role="group" aria-label="Starter tier">
         {tiers.map((tier) => (
-          <span key={tier.id} className="inline-flex items-center gap-1">
+          <span key={tier.id} className="inline-flex items-center gap-3">
             <button
               type="button"
               onClick={() => onTier(tier.id)}
               aria-pressed={state.tierId === tier.id}
-              className={`rounded-full border px-3 py-1.5 text-sm font-medium ${
+              className={`min-h-11 rounded-full border px-3 py-1.5 text-sm font-medium ${
                 state.tierId === tier.id
                   ? 'border-accent bg-accent text-on-accent'
                   : 'border-slate-300 text-slate-700 hover:border-accent-ink dark:border-slate-600 dark:text-slate-200'
@@ -296,12 +296,12 @@ export default function NodePicker({
             <HelpButton helpId={`tier:${tier.id}`} itemName={`${tier.name} tier`} />
           </span>
         ))}
-        <span className="inline-flex items-center gap-1">
+        <span className="inline-flex items-center gap-3">
           <button
             type="button"
             onClick={() => onTier('custom')}
             aria-pressed={state.tierId === 'custom'}
-            className={`rounded-full border px-3 py-1.5 text-sm font-medium ${
+            className={`min-h-11 rounded-full border px-3 py-1.5 text-sm font-medium ${
               state.tierId === 'custom'
                 ? 'border-accent bg-accent text-on-accent'
                 : 'border-slate-300 text-slate-700 hover:border-accent-ink dark:border-slate-600 dark:text-slate-200'
@@ -328,9 +328,9 @@ export default function NodePicker({
               key={node.id}
               className="rounded-lg border border-slate-200 p-3 dark:border-slate-700"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="flex items-center gap-1.5 font-medium text-slate-900 dark:text-white">
+                  <p className="flex items-center gap-3 font-medium text-slate-900 dark:text-white">
                     {node.name}
                     <HelpButton helpId={`node:${node.id}`} itemName={node.name} />
                   </p>
@@ -345,7 +345,7 @@ export default function NodePicker({
                     type="button"
                     aria-label={`Remove one ${node.name}`}
                     onClick={() => setQty(node.id, Math.max(0, qty - 1))}
-                    className="h-8 w-8 rounded border border-slate-300 text-lg leading-none dark:border-slate-600"
+                    className="h-11 w-11 rounded border border-slate-300 text-lg leading-none dark:border-slate-600"
                   >
                     −
                   </button>
@@ -356,7 +356,7 @@ export default function NodePicker({
                     type="button"
                     aria-label={`Add one ${node.name}`}
                     onClick={() => setQty(node.id, Math.min(12, qty + 1))}
-                    className="h-8 w-8 rounded border border-slate-300 text-lg leading-none dark:border-slate-600"
+                    className="h-11 w-11 rounded border border-slate-300 text-lg leading-none dark:border-slate-600"
                   >
                     +
                   </button>
@@ -419,7 +419,7 @@ export default function NodePicker({
       </ul>
 
       <div className="mt-4 border-t border-slate-200 pt-4 dark:border-slate-700">
-        <h3 className="flex items-center gap-1.5 font-medium text-slate-900 dark:text-white">
+        <h3 className="flex items-center gap-3 font-medium text-slate-900 dark:text-white">
           Your own servers
           <HelpButton helpId="feature:custom-server" itemName="Your own server" />
         </h3>
@@ -438,9 +438,9 @@ export default function NodePicker({
                   key={node.id}
                   className="rounded-lg border border-slate-200 p-3 dark:border-slate-700"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <p className="flex items-center gap-1.5 font-medium text-slate-900 dark:text-white">
+                      <p className="flex items-center gap-3 font-medium text-slate-900 dark:text-white">
                         {node.name}
                         <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-900 dark:text-amber-200">
                           Your server
@@ -457,7 +457,7 @@ export default function NodePicker({
                         type="button"
                         aria-label={`Remove one ${node.name}`}
                         onClick={() => setQty(node.id, Math.max(0, qty - 1))}
-                        className="h-8 w-8 rounded border border-slate-300 text-lg leading-none dark:border-slate-600"
+                        className="h-11 w-11 rounded border border-slate-300 text-lg leading-none dark:border-slate-600"
                       >
                         −
                       </button>
@@ -468,7 +468,7 @@ export default function NodePicker({
                         type="button"
                         aria-label={`Add one ${node.name}`}
                         onClick={() => setQty(node.id, Math.min(12, qty + 1))}
-                        className="h-8 w-8 rounded border border-slate-300 text-lg leading-none dark:border-slate-600"
+                        className="h-11 w-11 rounded border border-slate-300 text-lg leading-none dark:border-slate-600"
                       >
                         +
                       </button>
@@ -526,11 +526,11 @@ export default function NodePicker({
                       </span>
                     </div>
                   )}
-                  <div className="mt-2 flex gap-2 text-sm">
+                  <div className="mt-2 flex gap-3 text-sm">
                     <button
                       type="button"
                       onClick={() => openEditForm(node)}
-                      className="rounded border border-slate-300 px-2 py-1 dark:border-slate-600"
+                      className="min-h-11 rounded border border-slate-300 px-3 py-1 dark:border-slate-600"
                     >
                       Edit
                     </button>
@@ -538,7 +538,7 @@ export default function NodePicker({
                       <button
                         type="button"
                         onClick={() => removeCustom(node.id)}
-                        className="rounded border border-red-600 bg-red-600 px-2 py-1 font-medium text-white"
+                        className="min-h-11 rounded border border-red-600 bg-red-600 px-3 py-1 font-medium text-white"
                       >
                         Confirm remove — also drops it from the plan
                       </button>
@@ -546,7 +546,7 @@ export default function NodePicker({
                       <button
                         type="button"
                         onClick={() => setConfirmRemoveId(node.id)}
-                        className="rounded border border-slate-300 px-2 py-1 dark:border-slate-600"
+                        className="min-h-11 rounded border border-slate-300 px-3 py-1 dark:border-slate-600"
                       >
                         Remove
                       </button>
@@ -562,7 +562,7 @@ export default function NodePicker({
           <button
             type="button"
             onClick={openAddForm}
-            className="mt-3 rounded bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"
+            className="mt-3 inline-flex min-h-11 items-center rounded bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"
           >
             Add your own server
           </button>
@@ -581,7 +581,7 @@ export default function NodePicker({
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
               Start from a shape, then change any field:
             </p>
-            <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Start from a shape">
+            <div className="mt-2 flex flex-wrap gap-3" role="group" aria-label="Start from a shape">
               {CUSTOM_NODE_PRESETS.map((preset) => (
                 <button
                   key={preset.id}
@@ -601,7 +601,7 @@ export default function NodePicker({
                       wattsLoad: String(preset.wattsLoad),
                     })
                   }
-                  className="rounded-full border border-slate-300 px-3 py-1 text-sm dark:border-slate-600"
+                  className="min-h-11 rounded-full border border-slate-300 px-3 py-1 text-sm dark:border-slate-600"
                 >
                   {preset.name}
                 </button>
@@ -747,11 +747,11 @@ export default function NodePicker({
                 ))}
               </ul>
             )}
-            <div className="mt-3 flex gap-2">
+            <div className="mt-3 flex gap-3">
               <button
                 type="button"
                 onClick={saveForm}
-                className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"
+                className="inline-flex min-h-11 items-center rounded bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"
               >
                 {editingId ? 'Save changes' : 'Add server'}
               </button>
@@ -762,7 +762,7 @@ export default function NodePicker({
                   setEditingId(null)
                   setFormErrors([])
                 }}
-                className="rounded border border-slate-300 px-3 py-1.5 text-sm dark:border-slate-600"
+                className="inline-flex min-h-11 items-center rounded border border-slate-300 px-3 py-1.5 text-sm dark:border-slate-600"
               >
                 Cancel
               </button>

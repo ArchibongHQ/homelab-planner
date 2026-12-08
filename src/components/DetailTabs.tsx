@@ -74,7 +74,7 @@ export function HardwareTab({
                 return (
                   <tr key={entry.nodeId} className="border-b border-slate-100 dark:border-slate-800">
                     <td className="py-2 pr-2 font-medium text-slate-900 dark:text-white">
-                      <span className="inline-flex items-center gap-1.5">
+                      <span className="inline-flex items-center gap-3">
                         {node.name}
                         {node.id.startsWith('custom:') && ' (your server)'}
                         <HelpButton helpId={helpId} itemName={node.name} />
@@ -217,9 +217,9 @@ export function PowerTab({
     <div className="space-y-4">
       <section className={card} aria-label="Electricity">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Power &amp; money</h2>
-        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Tariff band">
+        <div className="mt-3 flex flex-wrap gap-3" role="group" aria-label="Tariff band">
           {tariffs.map((band) => (
-            <span key={band.id} className="inline-flex items-center gap-1">
+            <span key={band.id} className="inline-flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => {
@@ -227,7 +227,7 @@ export function PowerTab({
                   onCustomPrice(null)
                 }}
                 aria-pressed={state.customPriceNgn === null && state.bandId === band.id}
-                className={`rounded-full border px-3 py-1.5 text-sm ${
+                className={`min-h-11 rounded-full border px-3 py-1.5 text-sm ${
                   state.customPriceNgn === null && state.bandId === band.id
                     ? 'border-accent bg-accent text-on-accent'
                     : 'border-slate-300 dark:border-slate-600'
@@ -297,7 +297,7 @@ export function PowerTab({
 
       <section className={card} aria-label="UPS">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-white">UPS runtime</h2>
-        <label className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+        <label className="mt-2 flex flex-wrap items-center gap-3 text-sm">
           UPS
           <select
             value={state.upsId}
@@ -346,7 +346,7 @@ export function PowerTab({
         <button
           type="button"
           onClick={() => void copyLoad()}
-          className="mt-3 rounded bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"
+          className="mt-3 inline-flex min-h-11 items-center rounded bg-accent px-3 py-1.5 text-sm font-medium text-on-accent"
         >
           {copied ? 'Copied' : 'Copy the 24/7 load'}
         </button>

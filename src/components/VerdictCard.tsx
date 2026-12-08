@@ -159,7 +159,7 @@ export default function VerdictCard({
                 <button
                   type="button"
                   onClick={() => onApplyTier(smallestFit.id)}
-                  className="font-medium text-accent-ink underline dark:text-accent"
+                  className="inline-flex min-h-11 items-center font-medium text-accent-ink underline dark:text-accent"
                 >
                   switch to {smallestFit.name}
                 </button>
@@ -180,17 +180,17 @@ export default function VerdictCard({
           <p className="font-medium text-slate-700 dark:text-slate-300">
             Biggest memory users — removing one frees room:
           </p>
-          <ul className="mt-1 space-y-1">
+          <ul className="mt-1 space-y-3">
             {biggestApps.map(({ app, mem }) => (
-              <li key={app.id} className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+              <li key={app.id} className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-3 text-slate-600 dark:text-slate-400">
                   {app.name} · {formatMiB(mem)}
                   <HelpButton helpId={`app:${app.id}`} itemName={app.name} />
                 </span>
                 <button
                   type="button"
                   onClick={() => onRemoveApp(app.id)}
-                  className="rounded border border-slate-300 px-2 py-0.5 text-xs dark:border-slate-600"
+                  className="min-h-11 rounded border border-slate-300 px-3 py-0.5 text-xs dark:border-slate-600"
                 >
                   Remove
                 </button>
