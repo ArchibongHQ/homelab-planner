@@ -25,16 +25,14 @@ describe('daysSinceIso', () => {
     // 2026-03-08 is the US spring-forward day (23 hours long). At 00:30
     // on 2026-03-09, yesterday is only 23.5 hours ago, so a 24-hour-period
     // count would say 0 days. Calendar days say 1.
-    const prevTz = process.env.TZ
-    process.env.TZ = 'America/New_York'
+    vi.stubEnv('TZ', 'America/New_York')
     try {
       vi.useFakeTimers()
       vi.setSystemTime(new Date(2026, 2, 9, 0, 30, 0))
       expect(daysSinceIso('2026-03-08')).toBe(1)
       expect(daysSinceIso('2026-03-09')).toBe(0)
     } finally {
-      if (prevTz === undefined) delete process.env.TZ
-      else process.env.TZ = prevTz
+      vi.unstubAllEnvs()
     }
   })
 })
