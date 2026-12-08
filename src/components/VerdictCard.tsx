@@ -113,7 +113,7 @@ export default function VerdictCard({
         <div>
           <dt className="text-slate-600 dark:text-slate-400">Power / month</dt>
           <dd className="font-semibold text-slate-900 dark:text-white">
-            <span key={`${computed.avgWatts}-${computed.monthly.costInclVatNgn}`} className="flash">
+            <span key={`${computed.avgWatts.toFixed(0)}-${formatNgn(computed.monthly.costInclVatNgn)}`} className="flash">
               ~{computed.avgWatts.toFixed(0)} W avg · {formatNgn(computed.monthly.costInclVatNgn)}
             </span>
           </dd>
