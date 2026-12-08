@@ -56,7 +56,7 @@ export default function AppPicker({ apps, onToggle, selected }: AppPickerProps) 
                     <label
                       className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 ${
                         checked
-                          ? 'border-accent bg-amber-50 dark:border-accent dark:bg-amber-950'
+                          ? 'border-accent-ink bg-amber-50 dark:border-accent dark:bg-amber-950'
                           : 'border-slate-200 dark:border-slate-700'
                       }`}
                     >
