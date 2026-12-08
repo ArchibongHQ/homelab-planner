@@ -63,6 +63,9 @@
   flex-wrap: nowrap;
   gap: 0.75rem;
   overflow-x: auto;
+  /* Scroll padding: when a tab is focused or scrolled into view, keep
+     16px clear at the cut edge so the active tab never sits half-cut. */
+  scroll-padding: 0 1rem;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }

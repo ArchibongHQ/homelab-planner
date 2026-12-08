@@ -12,6 +12,7 @@ import pricesData from './data/prices.json'
 import tariffsData from './data/tariffs.json'
 import tiersData from './data/tiers.json'
 import type { AppSpec, InfraApp, NodeType, PlanNode, TierPreset } from './engine/sizing.ts'
+import { daysSinceIso, formatIsoDate } from './lib/format.ts'
 import { generateGitops, isValidDomain, isValidIpv4 } from './lib/gitops.ts'
 import { buildReportHtml } from './lib/report.ts'
 import { decodePlan, parseSharedPlan, planToUrl } from './lib/share.ts'
@@ -157,6 +158,10 @@ export default function App() {
   )
 
   const computed = useMemo(() => computePlan(state, catalogue), [state, catalogue])
+
+  // Prices freshness (C-3): the checked date's age, shown on the Prices
+  // tab and in the footer so a stale snapshot never reads as current.
+  const priceAgeDays = daysSinceIso(pricesData.checked)
 
   const handleTier = (tierId: string) => {
     if (tierId === 'custom') {
@@ -307,7 +312,7 @@ export default function App() {
       <header className="no-print border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4">
           <div>
-            <h1 className="text-xl font-bold sm:text-2xl">Homelab Planner</h1>
+            <h1 className="text-2xl font-semibold tracking-tight">Homelab Planner</h1>
             <p className="text-sm text-slate-600 dark:text-slate-400">
               by ArchibongHQ · Pick nodes and apps, get the hardware, storage, power and cost —
               plus a GitOps repo to build it from.
@@ -363,7 +368,8 @@ export default function App() {
           tiers={tiers}
         />
 
-        <nav className="planner-tabs no-print pb-1" aria-label="Sections">
+      <div className="no-print relative">
+        <nav className="planner-tabs pb-1" aria-label="Sections">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -372,7 +378,7 @@ export default function App() {
               aria-current={tab === t.id ? 'page' : undefined}
               className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium ${
                 tab === t.id
-                  ? 'bg-slate-800 text-white dark:bg-slate-200 dark:text-slate-900'
+                  ? 'bg-accent text-on-accent'
                   : 'bg-white text-slate-700 dark:bg-slate-900 dark:text-slate-300'
               }`}
             >
@@ -380,6 +386,8 @@ export default function App() {
             </button>
           ))}
         </nav>
+        <div aria-hidden="true" className="planner-tabs-fade absolute top-0 right-0 h-full w-4" />
+      </div>
 
         {tab === 'plan' && (
           <div className="space-y-4">
@@ -543,6 +551,7 @@ export default function App() {
         {tab === 'prices' && (
           <PricesPage
             checked={pricesData.checked}
+            checkedAgeDays={priceAgeDays}
             customNodes={state.customNodes}
             items={pricesData.items}
             note={pricesData.note}
@@ -550,11 +559,13 @@ export default function App() {
         )}
       </main>
 
-      <footer className="no-print mx-auto max-w-6xl px-4 pb-8 text-center text-xs text-slate-500 dark:text-slate-400">
+      <footer className="planner-footer no-print mx-auto max-w-6xl px-4 text-center text-xs text-slate-500 dark:text-slate-400">
         Homelab Planner by ArchibongHQ · No account, no tracking — everything runs on your
-        device. Prices checked 4 Dec 2026 from Nigerian listings; they move, so check before you
-        buy. The GitOps export is a skeleton: fill in each app&apos;s container image from its
-        upstream docs before you sync it.
+        device. Prices checked {formatIsoDate(pricesData.checked)}
+        {priceAgeDays === null ? '' : ` · ${priceAgeDays} day${priceAgeDays === 1 ? '' : 's'} ago`}{' '}
+        from Nigerian listings; they move, so check before you buy. The GitOps export is a
+        skeleton: fill in each app&apos;s container image from its upstream docs before you sync
+        it.
       </footer>
     </div>
   )
