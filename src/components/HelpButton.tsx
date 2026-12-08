@@ -95,7 +95,7 @@ export default function HelpButton({ helpId, itemName }: HelpButtonProps) {
         aria-label={`About ${itemName}`}
         aria-haspopup="dialog"
         title={`About ${itemName}`}
-        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-300 text-sm font-semibold text-slate-500 hover:border-accent-ink hover:text-accent-ink dark:border-slate-600 dark:text-slate-400 dark:hover:border-accent dark:hover:text-accent"
+        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-300 text-sm font-semibold text-slate-600 hover:border-accent-ink hover:text-accent-ink dark:border-slate-600 dark:text-slate-400 dark:hover:border-accent dark:hover:text-accent"
       >
         ?
       </button>

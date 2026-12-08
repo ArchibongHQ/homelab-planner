@@ -84,7 +84,7 @@ export default function VerdictCard({
 
       <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-4">
         <div>
-          <dt className="text-slate-500 dark:text-slate-400">Nodes</dt>
+          <dt className="text-slate-600 dark:text-slate-400">Nodes</dt>
           <dd className="font-semibold text-slate-900 dark:text-white">
             <span key={`${nodeTotals.count}-${nodeTotals.vcpu}-${nodeTotals.ramGi}`} className="flash">
               {nodeTotals.count} · {nodeTotals.vcpu} vCPU · {nodeTotals.ramGi} Gi RAM
@@ -92,7 +92,7 @@ export default function VerdictCard({
           </dd>
         </div>
         <div>
-          <dt className="text-slate-500 dark:text-slate-400">Apps</dt>
+          <dt className="text-slate-600 dark:text-slate-400">Apps</dt>
           <dd className="font-semibold text-slate-900 dark:text-white">
             <span
               key={`${appTotals.appCount}-${appTotals.cpuReqM}-${appTotals.memReqMi}`}
@@ -103,7 +103,7 @@ export default function VerdictCard({
           </dd>
         </div>
         <div>
-          <dt className="text-slate-500 dark:text-slate-400">Storage needed</dt>
+          <dt className="text-slate-600 dark:text-slate-400">Storage needed</dt>
           <dd className="font-semibold text-slate-900 dark:text-white">
             <span key={`${neededGi}-${state.mediaTi}`} className="flash">
               {neededGi} Gi + {formatGiB(state.mediaTi * 1024)} media
@@ -111,7 +111,7 @@ export default function VerdictCard({
           </dd>
         </div>
         <div>
-          <dt className="text-slate-500 dark:text-slate-400">Power / month</dt>
+          <dt className="text-slate-600 dark:text-slate-400">Power / month</dt>
           <dd className="font-semibold text-slate-900 dark:text-white">
             <span key={`${computed.avgWatts}-${computed.monthly.costInclVatNgn}`} className="flash">
               ~{computed.avgWatts.toFixed(0)} W avg · {formatNgn(computed.monthly.costInclVatNgn)}

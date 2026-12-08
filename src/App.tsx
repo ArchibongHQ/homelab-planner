@@ -559,7 +559,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="planner-footer no-print mx-auto max-w-6xl px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+      <footer className="planner-footer no-print mx-auto max-w-6xl px-4 text-center text-xs text-slate-600 dark:text-slate-400">
         Homelab Planner by ArchibongHQ · No account, no tracking — everything runs on your
         device. Prices checked {formatIsoDate(pricesData.checked)}
         {priceAgeDays === null ? '' : ` · ${priceAgeDays} day${priceAgeDays === 1 ? '' : 's'} ago`}{' '}

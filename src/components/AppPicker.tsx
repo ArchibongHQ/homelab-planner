@@ -76,7 +76,7 @@ export default function AppPicker({ apps, onToggle, selected }: AppPickerProps) 
                             className={
                               badge.pill
                                 ? `rounded-full px-2 py-0.5 text-xs font-medium ${badge.style}`
-                                : 'text-xs text-slate-500 dark:text-slate-400'
+                                : 'text-xs text-slate-600 dark:text-slate-400'
                             }
                           >
                             {badge.label}
@@ -86,7 +86,7 @@ export default function AppPicker({ apps, onToggle, selected }: AppPickerProps) 
                               Recommended addition
                             </span>
                           )}
-                          <span className="text-xs text-slate-500 dark:text-slate-400">
+                          <span className="text-xs text-slate-600 dark:text-slate-400">
                             {app.cpuReqM}m CPU · {formatMiB(app.memReqMi)} mem
                             {pvcGi > 0 ? ` · ${pvcGi} Gi storage` : ' · stateless'}
                             {app.mediaMount ? ' · uses media volume' : ''}
