@@ -1,6 +1,6 @@
 # Homelab Planner
 
-K3s homelab planner that sizes nodes, apps, storage, power and Nigerian street-price cost before you buy, then exports a GitOps repository skeleton to build from.
+**Homelab Planner is a web application to help people planning a home server cluster size nodes, storage, power and cost before buying hardware with Nigerian street prices and an exported repository skeleton to build from.**
 
 **Status:** active · latest release [v0.1.0](https://github.com/ArchibongHQ/homelab-planner/releases/tag/v0.1.0) · runs in the browser as a static site, no account and no backend.
 
