@@ -4,7 +4,7 @@ Thanks for helping improve Homelab Planner. Small, well-evidenced changes land f
 
 ## Report a bug
 
-Open an issue with: what you picked (tier, nodes, apps — a share link is ideal, with any real domain or LAN addresses replaced by example values), what the planner showed, and what you expected, with the maths if it is a sizing disagreement.
+Open an issue with: what you picked (tier, nodes, apps, a share link is ideal, with any real domain or LAN addresses replaced by example values), what the planner showed, and what you expected, with the maths if it is a sizing disagreement.
 
 ## Propose a change
 
@@ -16,7 +16,7 @@ Open an issue with: what you picked (tier, nodes, apps — a share link is ideal
 
 1. Fork, branch from `main` with a descriptive name (`fix/…`, `feat/…`, `docs/…`).
 2. Keep the change to one logical unit; update tests beside the code you touch.
-3. Run `npm test`, `npm run lint` and `npm run build` — all must pass.
+3. Run `npm test`, `npm run lint` and `npm run build`: all must pass.
 4. Never commit secrets, real kubeconfigs, personal network details or tracking code. Example values only.
 5. Describe what changed and why, and link the issue it closes.
 
